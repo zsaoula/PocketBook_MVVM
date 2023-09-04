@@ -83,7 +83,7 @@ La page Scan pourra être réalisée plus tard.
 
 <img src="screens/Scan.jpeg" width="300"/>  
 
-# Troubleshoutings
+# Troubleshootings
 
 #### J'ai bien renommé mes images, mais le Mac continue à me dire que non...
 C'est peut-être dû au fait que certains fichiers cachés n'ont pas été correctement exclus (notamment les ```.DS_Store```).  
