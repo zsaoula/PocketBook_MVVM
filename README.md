@@ -71,6 +71,11 @@ Lorsqu'on clique sur un le filtre "Date de publication" de la page "Mes Livres",
 
 Un clic sur une de ces années permet d'aller sur la même page que celle qui affiche la liste des livres, mais seuls les livres publiée cette année apparaitront.  
 
+### Emprunts / Prêts
+Lorsqu'on clique sur le menu "En prêt" sur la page d'accueil, on peut voir la liste de nos emprunts et de nos prêts répartis par contacts. Par exemple :  
+<img src="screens/emprunts.png" width="300"/>   
+Le switch permet de voir les livres qu'on a prêtés regroupés par contacts, ou les livres qu'on a empruntés regroupés par prêteurs.  
+
 ### Le fameux bouton "+"
 Un clic sur le bouton "+" fait apparaître un sous-menu permettant d'ajouter un livre à la bibliothèque :
 - en scannant un code-barres (cf. plus bas)
