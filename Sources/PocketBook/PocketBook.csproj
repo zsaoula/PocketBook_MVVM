@@ -1,0 +1,115 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net7.0-android;net7.0-ios;net7.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net7.0-windows10.0.19041.0</TargetFrameworks>
+		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
+		<!-- <TargetFrameworks>$(TargetFrameworks);net7.0-tizen</TargetFrameworks> -->
+		<OutputType>Exe</OutputType>
+		<RootNamespace>PocketBook</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<!-- Display name -->
+		<ApplicationTitle>PocketBook</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>fr.uca.iut.pocketbook</ApplicationId>
+		<ApplicationIdGuid>b48f66c1-9f69-4720-a552-4d32642e15d0</ApplicationIdGuid>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">11.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">13.1</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-ios|AnyCPU'">
+	  <CreatePackage>false</CreatePackage>
+	  <CodesignProvision>tpiOS_2023</CodesignProvision>
+	  <CodesignKey>iPhone Developer: Cedric BOUHOURS (M2E3ZQNZ3K)</CodesignKey>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+	  <WarningLevel>4</WarningLevel>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-ios|AnyCPU'">
+	  <CreatePackage>false</CreatePackage>
+	</PropertyGroup>
+	<ItemGroup>
+		<!-- App Icon -->
+		<!--<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appicon.svg" Color="#512BD4" />-->
+		<MauiIcon Include="Resources\AppIcon\appicon.png" BaseSize="128, 128" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\arrow_forward.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\arrow_up_arrow_down.svg" BaseSize="16,16" />
+		<MauiImage Update="Resources\Images\barcode.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\barcode_viewfinder.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\book.png" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\bookmark.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\bookmark_fill.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\books_vertical.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\books_vertical_fill.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\calendar.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\calendar_badge_clock.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\chevron_right.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\dotnet_bot.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\eyeglasses.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\folder.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\heart.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\heart_fill.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\keyboard.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\list_bullet.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\magnifyingglass.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\person.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\person_badge_clock.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\person_badge_clock_fill.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\person.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\person_fill.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\plus.svg" BaseSize="16,16" />
+		<MauiImage Update="Resources\Images\plus_circle.svg" BaseSize="16,16" />
+		<MauiImage Update="Resources\Images\sparkles.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\star.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\tag.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\tag_fill.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\tray_2.svg" BaseSize="26,26" />
+		<MauiImage Update="Resources\Images\tray_2_fill.svg" BaseSize="26,26" />
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="7.0.0" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="5.3.0" />
+	</ItemGroup>
+	<ItemGroup>
+	  <None Remove="Views\" />
+	  <None Remove="Pages\" />
+	  <None Remove="Resources\Images\book_border.svg" />
+	  <None Remove="Resources\Images\carabine.jpg" />
+	  <None Remove="Resources\Images\pardaillan.jpg" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Views\" />
+	  <Folder Include="Pages\" />
+	</ItemGroup>
+	<ItemGroup>
+	  <BundleResource Include="Resources\Images\book_border.svg" />
+	  <BundleResource Include="Resources\Images\book_border.svg" />
+	  <BundleResource Include="Resources\Images\carabine.jpg" />
+	  <BundleResource Include="Resources\Images\pardaillan.jpg" />
+	</ItemGroup>
+</Project>

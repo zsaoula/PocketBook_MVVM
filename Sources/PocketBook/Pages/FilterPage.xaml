@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="PocketBook.Pages.FilterPage"
+             Title="FilterPage">
+        <Grid RowDefinitions="Auto, *">
+            <SearchBar Placeholder="Rechercher"
+                       Style="{StaticResource searchBarStyle}"/>
+            <CollectionView Grid.Row="1"
+                            ItemTemplate="{StaticResource filterItemTemplate}">
+                <CollectionView.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Alain Damasio</x:String>
+                        <x:String>Cixin Liu</x:String>
+                        <x:String>Daniel Pennac</x:String>
+                        <x:String>Evgenij Ivanovič Zamâtin</x:String>
+                        <x:String>Frank Herbert</x:String>
+                        <x:String>Herbert George Wells</x:String>
+                        <x:String>James S.A. Corey</x:String>
+                        <x:String>James Tynion</x:String>
+                        <x:String>James Tynion (IV)</x:String>
+                        <x:String>Ken Kesey</x:String>
+                        <x:String>Ken Liu</x:String>
+                        <x:String>Modercai Richler</x:String>
+                        <x:String>Pierre Boileau</x:String>
+                        <x:String>René Barjavel</x:String>
+                        <x:String>Robert Charles Wilson</x:String>
+                        <x:String>Robert Louis Stevenson</x:String>
+                        <x:String>Romain Lucazeau</x:String>
+                        <x:String>Scott Snyder</x:String>
+                        <x:String>Simone de Beauvoir</x:String>
+                        <x:String>Ted Chiang</x:String>
+                        <x:String>Thomas Narcejac</x:String>
+                        <x:String>Vasilij Pavlovič Aksenov</x:String>
+                        <x:String>Vassili Axionov</x:String>
+                        <x:String>William Gibson</x:String>
+                        <x:String>William Shakespeare</x:String>
+                        <x:String>Yves Bonnefoy</x:String>
+                    </x:Array>
+                </CollectionView.ItemsSource>
+            </CollectionView>
+        </Grid>
+</ContentPage>

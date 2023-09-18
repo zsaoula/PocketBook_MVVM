@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="PocketBook.Pages.BookPage"
+             xmlns:views="clr-namespace:PocketBook.Views"
+             Title="BookPage">
+    <ContentPage.Resources>
+        <Style TargetType="BoxView" BasedOn="{StaticResource dividerStyle}">
+            <Setter Property="Margin" Value="10, 1, 0, 0"/>
+        </Style>
+        
+
+    </ContentPage.Resources>
+    <!--<Grid>
+        <Image Source="popup.png" Margin="0, -57, 0, -57" />-->
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="10">
+            <Grid ColumnDefinitions="110, *" RowDefinitions="*,*" Margin="0, 10, 0, 0" >
+                <views:ImageBookView Grid.RowSpan="2"
+                                     VerticalOptions="Center"
+                                     HeightRequest="127" Margin="8, 1, 0, 0"/>
+                <Label Text="La horde du contrevent"
+                       Style="{StaticResource bookTitleStyle}"
+                       Grid.Column="1"/>
+                <views:StarsView Grid.Column="1" Grid.Row="1"
+                                 Margin="-2, 2, 0, 0"
+                                 VerticalOptions="End"/>
+            </Grid>
+            <BoxView/>
+            <Grid ColumnDefinitions="*,Auto" HorizontalOptions="Fill" Margin="16, 2, 12, 3">
+                <Label Text="Infos en ligne"
+                       Style="{StaticResource infosStyle}"/>
+                <Image Source="chevron_right.png" Grid.Column="1"
+                       VerticalOptions="Center"
+                       WidthRequest="18"
+                       HeightRequest="18">
+                    <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource ChevronLight}, Dark={StaticResource ChevronDark}}"/>
+                    </Image.Behaviors>
+                </Image>
+            </Grid>
+            <BoxView/>
+            <Label Text="Auteur" Style="{StaticResource smallTitleStyle}"/>
+            <Label Text="Alain Damasio"
+                   Style="{StaticResource bookDataStyle}"/>
+            <BoxView/>
+            <Label Text="Maison d'édition" Style="{StaticResource smallTitleStyle}"/>
+            <Label Text="Gallimard (2015)"
+                   Style="{StaticResource bookDataStyle}"/>
+            <BoxView/>
+            <Label Text="Résumé" Style="{StaticResource smallTitleStyle}"/>
+            <Label Text="Un groupe d'élite, formé dès l'enfance à faire face, part des confins d'une terre féroce, saignée de rafales, pour aller chercher l'origine du vent. Ils sont vingt-trois, un bloc, un nœud de courage : la Horde. Ils sont pilier,"
+                   Style="{StaticResource bookSummaryStyle}"/>
+            <BoxView/>
+            <Label Text="Détails" Style="{StaticResource smallTitleStyle}"/>
+            <VerticalStackLayout Style="{StaticResource bookDataVStackStyle}">
+                <Grid ColumnDefinitions="*, *" Style="{StaticResource bookDataGridStyle}">
+                    <Label Text="Nombre de pages"
+                        Style="{StaticResource bookDataStyle2Label}"/>
+                    <Label Text="700" Grid.Column="1"
+                           Style="{StaticResource bookDataStyle2Value}"/>
+                </Grid>
+                <Grid ColumnDefinitions="*, *" Style="{StaticResource bookDataGridStyle}">
+                    <Label Text="Langue"
+                           Style="{StaticResource bookDataStyle2Label}"/>
+                    <Label Text="français" Grid.Column="1"
+                           Style="{StaticResource bookDataStyle2Value}"/>
+                </Grid>
+                <Grid ColumnDefinitions="*, *" Style="{StaticResource bookDataGridStyle}">
+                    <Label Text="ISBN"
+                           Style="{StaticResource bookDataStyle2Label}"/>
+                    <Label Text="9782070464234" Grid.Column="1"
+                           Style="{StaticResource bookDataStyle2Value}"/>
+                </Grid>
+            </VerticalStackLayout>
+            <BoxView/>
+            <Label Text="Statut de lecture" Style="{StaticResource smallTitleStyle}"/>
+            <VerticalStackLayout Style="{StaticResource bookDataVStackStyle}">
+                <Grid ColumnDefinitions="*, *" Style="{StaticResource bookDataGridStyle}">
+                    <Label Text="Statut"
+                           Style="{StaticResource bookDataStyle2Label}"/>
+                    <Label Text="Non lu" Grid.Column="1"
+                           Style="{StaticResource bookDataStyle2Value}"/>
+                </Grid>
+            </VerticalStackLayout>
+            <BoxView/>
+            <Label Text="Bibliothèque" Style="{StaticResource smallTitleStyle}"/>
+            <VerticalStackLayout Style="{StaticResource bookDataVStackStyle}">
+                <Grid ColumnDefinitions="*, *" Style="{StaticResource bookDataGridStyle}">
+                    <Label Text="Ajouté le"
+                           Style="{StaticResource bookDataStyle2Label}"/>
+                    <Label Text="10 août 2023" Grid.Column="1"
+                           Style="{StaticResource bookDataStyle2Value}"/>
+                </Grid>
+            </VerticalStackLayout>
+            <BoxView/>
+            <VerticalStackLayout Margin="0, 84, 0, 0">
+                <Grid ColumnDefinitions="57, *" RowDefinitions="42, Auto">
+                    <Image Source="folder.png" HorizontalOptions="Center"
+                            WidthRequest="20">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="{StaticResource Primary}"/>
+                        </Image.Behaviors>
+                    </Image>
+                    <Label Grid.Column="1"
+                            Text="Déplacer le livre"
+                            Style="{StaticResource bookActionStyle}"/>
+                    <BoxView Grid.Row="1" Grid.ColumnSpan="2"/>
+                </Grid>
+                <Grid ColumnDefinitions="57, *" RowDefinitions="42, Auto">
+                    <Image Source="plus_circle.png" HorizontalOptions="Center"
+                            WidthRequest="20">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="{StaticResource Primary}"/>
+                        </Image.Behaviors>
+                    </Image>
+                    <Label Grid.Column="1"
+                            Text="Ajouter à la liste À lire plus tard"
+                            Style="{StaticResource bookActionStyle}"/>
+                    <BoxView Grid.Row="1" Grid.ColumnSpan="2"/>
+                </Grid>
+                <Grid ColumnDefinitions="57, *" RowDefinitions="42, Auto">
+                    <Image Source="eyeglasses.png" HorizontalOptions="Center"
+                            WidthRequest="26">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="{StaticResource Primary}"/>
+                        </Image.Behaviors>
+                    </Image>
+                    <Label Grid.Column="1"
+                            Text="Changer le statut de lecture"
+                            Style="{StaticResource bookActionStyle}"/>
+                    <BoxView Grid.Row="1" Grid.ColumnSpan="2"/>
+                </Grid>
+                <Grid ColumnDefinitions="57, *" RowDefinitions="42, Auto">
+                        <Image Source="person.png" HorizontalOptions="Center"
+                               WidthRequest="16">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="{StaticResource Primary}"/>
+                            </Image.Behaviors>
+                        </Image>
+                        <Label Grid.Column="1"
+                               Text="Prêter le livre"
+                               Style="{StaticResource bookActionStyle}"/>
+                        <BoxView Grid.Row="1" Grid.ColumnSpan="2"/>
+                </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+    </ScrollView>
+    <!--</Grid>-->
+
+</ContentPage>
