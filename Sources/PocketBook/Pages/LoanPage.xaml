@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PocketBook.Pages.LoanPage"
+             xmlns:views="clr-namespace:PocketBook.Views"
+             Title="LoanPage">
+    <Grid RowDefinitions="Auto, *">
+        <Border Style="{StaticResource selector2Style}">
+            <Grid ColumnDefinitions="*,*" Margin="1" >
+                <Border Style="{StaticResource selectorItemSelectedStyle}"/>
+                <Border IsVisible="false"
+                        Style="{StaticResource selectorItemSelectedStyle}"/>
+                <Label Text="Prêts"
+                        Style="{StaticResource selectorLabelStyle}"/>
+                <Label Text="Emprunts" Grid.Column="1" 
+                        Style="{StaticResource selectorLabelStyle}"/>
+            </Grid>
+        </Border>
+        <CollectionView ItemsSource="{Binding GroupedLoans}" Grid.Row="1"
+                IsGrouped="True"
+                GroupHeaderTemplate="{StaticResource groupHeaderTemplate}"
+                ItemTemplate="{StaticResource bookItemTemplate}"/>
+    </Grid>
+</ContentPage>
