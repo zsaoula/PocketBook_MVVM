@@ -103,7 +103,6 @@
 	  <None Remove="Resources\Images\pardaillan.jpg" />
 	</ItemGroup>
 	<ItemGroup>
-	  <Folder Include="Views\" />
 	  <Folder Include="Pages\" />
 	</ItemGroup>
 	<ItemGroup>
@@ -111,5 +110,10 @@
 	  <BundleResource Include="Resources\Images\book_border.svg" />
 	  <BundleResource Include="Resources\Images\carabine.jpg" />
 	  <BundleResource Include="Resources\Images\pardaillan.jpg" />
+	</ItemGroup>
+	<ItemGroup>
+	  <MauiXaml Update="Views\LibraryItemView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	</ItemGroup>
 </Project>

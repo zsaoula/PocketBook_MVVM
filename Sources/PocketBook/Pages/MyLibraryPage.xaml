@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:views="clr-namespace:PocketBook.Views"
              x:Class="PocketBook.Pages.MyLibraryPage"
              Shell.NavBarIsVisible="True"
              Shell.FlyoutBehavior="Disabled"
@@ -34,7 +35,13 @@
                 <BoxView Style="{StaticResource dividerStyle}"
                             VerticalOptions="Start"/>
                 <VerticalStackLayout Margin="18, 0, 0, 0">
-                    <VerticalStackLayout>
+                <views:LibraryItemView Icon="tray_2.png" Text="Tous" Count="45"/>
+                <views:LibraryItemView Icon="person_badge_clock.png" Text="En prêt" Count="1"/>
+                <views:LibraryItemView Icon="arrow_forward.png" Text="À lire plus tard"/>
+                <views:LibraryItemView Icon="eyeglasses.png" Text="Statut de lecture"/>
+                <views:LibraryItemView Icon="heart.png" Text="Favoris"/>
+                <views:LibraryItemView Icon="tag.png" Text="Statut de lecture"/>
+                <VerticalStackLayout>
                         <Grid Style="{StaticResource filterElementGridStyle}">
                             <Image Source="tray_2.png" Style="{StaticResource filterElementIconStyle}">
                                 <Image.Behaviors>

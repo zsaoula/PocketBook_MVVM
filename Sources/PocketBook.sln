@@ -1,27 +1,29 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 25.0.1705.7
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.33424.131
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PocketBook", "PocketBook\PocketBook.csproj", "{10597D4C-7F2A-47F8-8196-3CAD51682251}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PocketBook", "PocketBook\PocketBook.csproj", "{10597D4C-7F2A-47F8-8196-3CAD51682251}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Model", "Model\Model.csproj", "{E579D5A0-332F-442F-BC70-44651DF05298}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Model", "Model\Model.csproj", "{E579D5A0-332F-442F-BC70-44651DF05298}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DtoAbstractLayer", "DtoAbstractLayer\DtoAbstractLayer.csproj", "{467BC94C-A208-4311-8B48-700F9FC9D402}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DtoAbstractLayer", "DtoAbstractLayer\DtoAbstractLayer.csproj", "{467BC94C-A208-4311-8B48-700F9FC9D402}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StubbedDTO", "StubbedDTO\StubbedDTO.csproj", "{87ED551E-358A-4B87-8A62-880D47EF1A86}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StubbedDTO", "StubbedDTO\StubbedDTO.csproj", "{87ED551E-358A-4B87-8A62-880D47EF1A86}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryDTO", "LibraryDTO\LibraryDTO.csproj", "{D05865EE-C3CF-488E-B860-F29B2E854D9F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LibraryDTO", "LibraryDTO\LibraryDTO.csproj", "{D05865EE-C3CF-488E-B860-F29B2E854D9F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JsonReader", "JsonReader\JsonReader.csproj", "{9DFB8E97-E8F0-444D-8178-F795EFDEFCB1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "JsonReader", "JsonReader\JsonReader.csproj", "{9DFB8E97-E8F0-444D-8178-F795EFDEFCB1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Stub", "Stub\Stub.csproj", "{3369908C-CB26-48BE-9AEE-773414E7C8CF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Stub", "Stub\Stub.csproj", "{3369908C-CB26-48BE-9AEE-773414E7C8CF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utils", "Utils\Utils.csproj", "{FEED1E9D-562A-415F-B392-69B13EE7E997}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Utils", "Utils\Utils.csproj", "{FEED1E9D-562A-415F-B392-69B13EE7E997}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{A2502BBD-50C7-4A66-A59D-CDCB7A2A4265}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestsModel", "Tests\TestsModel\TestsModel.csproj", "{69454482-5CE6-45E2-B0BF-A072A7239AFB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestsModel", "Tests\TestsModel\TestsModel.csproj", "{69454482-5CE6-45E2-B0BF-A072A7239AFB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ViewModelWrapper", "ViewModel\ViewModelWrapper.csproj", "{D67EE4E1-2983-4D93-BAC6-F823428F5A6D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -31,6 +33,7 @@ Global
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{10597D4C-7F2A-47F8-8196-3CAD51682251}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{10597D4C-7F2A-47F8-8196-3CAD51682251}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{10597D4C-7F2A-47F8-8196-3CAD51682251}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
 		{10597D4C-7F2A-47F8-8196-3CAD51682251}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{10597D4C-7F2A-47F8-8196-3CAD51682251}.Release|Any CPU.Build.0 = Release|Any CPU
 		{E579D5A0-332F-442F-BC70-44651DF05298}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -65,14 +68,18 @@ Global
 		{69454482-5CE6-45E2-B0BF-A072A7239AFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{69454482-5CE6-45E2-B0BF-A072A7239AFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{69454482-5CE6-45E2-B0BF-A072A7239AFB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D67EE4E1-2983-4D93-BAC6-F823428F5A6D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D67EE4E1-2983-4D93-BAC6-F823428F5A6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D67EE4E1-2983-4D93-BAC6-F823428F5A6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D67EE4E1-2983-4D93-BAC6-F823428F5A6D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
-	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {A1F34627-CB5B-4513-892A-A11CBC9F2A2D}
-	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{69454482-5CE6-45E2-B0BF-A072A7239AFB} = {A2502BBD-50C7-4A66-A59D-CDCB7A2A4265}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A1F34627-CB5B-4513-892A-A11CBC9F2A2D}
 	EndGlobalSection
 EndGlobal
