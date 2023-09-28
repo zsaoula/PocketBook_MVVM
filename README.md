@@ -24,6 +24,155 @@ Vous devrez réaliser les étapes suivantes (je vous suggère de les réaliser d
     - les auteurs (et le nombre de livres par auteur) lorsqu'on tape sur _Auteurs_, puis navigation vers la page des livres _BooksPage_ mais seulement avec les livres de l'auteur sélectionné,
     - les années de publication (et le nombre de livres par année) lorsqu'on tape sur _Date de publication_, puis navigation vers la page des livres _BooksPage_ mais seulement avec les livres publiés dans l'année sélectionné.  
   
+## Modèle
+
+```mermaid
+classDiagram
+direction LR
+class Book {
+    +Id : string
+    +Title : string
+    +Publishers : List~string~
+    +PublishDate : DateTime
+    +ISBN13 : string
+    +Series : List~string~
+    +NbPages : int
+    +Format : string
+    +ImageSmall : string
+    +ImageMedium : string
+    +ImageLarge : string
+}
+
+class Languages {
+    <<enum>>
+    Unknown,
+    French,
+}
+
+class Work {
+    +Id : string
+    +Description : string
+    +Title : string
+    +Subjects : List~string~
+}
+
+class Contributor {
+    +Name : string
+    +Role : string
+}
+
+class Author {
+    +Id : string
+    +Name : string
+    +ImageSmall : string
+    +ImageMedium : string
+    +ImageLarge : string
+    +Bio : string
+    +AlternateNames : List~string~
+    +BirthDate : DateTime?
+    +DeathDate : DateTime?
+}
+
+class Link {
+    +Title : string
+    +Url : string
+}
+
+class Ratings {
+    +Average : float
+    +Count : int
+}
+
+Book --> "1" Languages  : Language
+Book --> "*" Contributor : Contributors
+Author --> "*" Link : Links
+Work --> "*" Author : Authors
+Work --> "1" Ratings : Ratings
+Book --> "*" Author : Authors
+Book --> "*" Work : Works
+
+class Status {
+    <<enum>>
+    Unknown,
+    Finished,
+    Reading,
+    NotRead,
+    ToBeRead
+}
+
+class Contact{
+    +string Id;
+    +string FirstName;
+    +string LastName;
+}
+```  
+
+## Services & Interfaces
+```mermaid
+classDiagram
+direction LR
+Book --> "1" Languages  : Language
+Book --> "*" Contributor : Contributors
+Author --> "*" Link : Links
+Work --> "1" Ratings : Ratings
+Work --> "*" Author : Authors
+Book --> "*" Work : Works
+Book --> "*" Author : Authors
+
+class IUserLibraryManager {
+    <<interface>>
+    +AddBook(Book book) : bool
+    +AddBook(string id) : bool
+    +AddBook(string isbn) : bool
+    +RemoveBook(Book book) : bool
+    +RemoveBook(string id) : bool
+    +RemoveBook(string id) : bool
+    +ChangeStatus(Book book, Status status)
+    +ChangeStatus(string bookId, Status status)
+    +AddToFavorites(Book book) : bool
+    +AddToFavorites(string bookId) : bool
+    +RemoveFromFavorites(Book book) : bool
+    +RemoveFromFavorites(string bookId) : bool
+    +AddTag(Book book, string tag)
+    +AddTag(string bookId, string tag)
+    +AddRating(Book book, float rating)
+    +AddRating(string bookId, float rating)
+    +RemoveRating(Book bookd)
+    +RemoveRating(string bookdId)
+    +AddNote(Book book, string note)
+    +AddNote(string bookId, string note)
+    +RemoveNote(Book book)
+    +RemoveNote(string bookId)
+    +AddContact()
+    +LendBook(Book book, Contact contact)
+    +GetBackBook(Book book)
+    +BorrowBook(Book book, Contact owner)
+    +GiveBackBook(Book book)
+}
+
+class ILibraryManager {
+    <<interface>>
+    +GetBookById(string id)
+    +GetBookByIsbn(string isbn)
+    +GetBooksByTitle(string title, int index, int count, string sort)
+    +GetBooksByAuthorId(string authorId, int index, int count, string sort)
+    +GetBooksByAuthor(string author, int index, int count, string sort)
+    +GetAuthorById(string id)
+    +GetAuthorsByName(string substring, int index, int count, string sort)
+}
+
+class Status {
+    <<enum>>
+}
+
+IUserLibraryManager ..|> ILibraryManager
+IUserLibraryManager ..> Status
+IUserLibraryManager ..> Contact
+IUserLibraryManager ..> Book
+ILibraryManager ..> Book
+ILibraryManager ..> Author
+```
+
 # TO BE CONTINUED
 
 # TP1 : Pages & Views
