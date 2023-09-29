@@ -19,5 +19,9 @@ public class Book
 	public string ImageLarge  => $"https://covers.openlibrary.org/b/isbn/{ISBN13}-L.jpg";
     public List<Work> Works { get; set; } = new List<Work>();
 	public List<Author> Authors { get; set; } = new List<Author>();
+	public Status Status { get; set; }
+	public List<string> UserTags { get; set; } = new List<string>();
+	public float? UserRating { get; set; }
+	public string UserNote { get; set; }
 }
 

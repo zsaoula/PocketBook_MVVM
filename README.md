@@ -123,7 +123,7 @@ class IUserLibraryManager {
     <<interface>>
     +AddBook(Book book) : bool
     +AddBook(string id) : bool
-    +AddBook(string isbn) : bool
+    +AddBookByIsbn(string isbn) : bool
     +RemoveBook(Book book) : bool
     +RemoveBook(string id) : bool
     +RemoveBook(string id) : bool
@@ -137,7 +137,7 @@ class IUserLibraryManager {
     +AddTag(string bookId, string tag)
     +AddRating(Book book, float rating)
     +AddRating(string bookId, float rating)
-    +RemoveRating(Book bookd)
+    +RemoveRating(Book book)
     +RemoveRating(string bookdId)
     +AddNote(Book book, string note)
     +AddNote(string bookId, string note)

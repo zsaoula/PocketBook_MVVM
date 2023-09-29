@@ -7,13 +7,15 @@ namespace Model
 	public class Manager
 	{
 		private ILibraryManager LibraryManager { get; set; }
+		private IUserLibraryManager UserLibraryManager { get; set; }
 
 		public ReadOnlyCollection<Book> Books { get; private set; }
 		private List<Book> books = new();
  
-		public Manager(ILibraryManager libMgr)
+		public Manager(ILibraryManager libMgr, IUserLibraryManager userLibMgr)
 		{
 			LibraryManager = libMgr;
+			UserLibraryManager = userLibMgr;
 			Books = new ReadOnlyCollection<Book>(books);
 		}
 
@@ -48,6 +50,22 @@ namespace Model
 		{
 			var result = await LibraryManager.GetAuthorsByName(substring, index, count, sort);
 			return (result.Item1, result.Item2);
+		}
+
+		public Task<Book> AddBookToCollection(string id)
+		{
+			return UserLibraryManager.AddBook(id);
+		}
+
+		public Task<Book> UpdateBook(Book book)
+		{
+			return UserLibraryManager.UpdateBook(book);
+		}
+
+		public Task<(long count, IEnumerable<Book> books)> GetBooksFromCollection(int index, int count, string sort = "")
+		{
+			var result = UserLibraryManager.GetBooksFromCollection(index, count, sort).Result;
+			return Task.FromResult((result.Item1, result.Item2));
 		}
 	}
 }
