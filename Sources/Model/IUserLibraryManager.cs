@@ -26,6 +26,15 @@ namespace Model
 		Task<bool> GetBackBook(Book book, DateTime? returnedDate);
 		Task<bool> BorrowBook(Book book, Contact owner, DateTime? borrowedDate);
 		Task<bool> GiveBackBook(Book book, DateTime? returnedDate);
+
+        Task<Tuple<long, IEnumerable<Loan>>> GetCurrentLoans(int index, int count);
+        Task<Tuple<long, IEnumerable<Loan>>> GetPastLoans(int index, int count);
+
+		Task<Tuple<long, IEnumerable<Borrowing>>> GetCurrentBorrowings(int index, int count);
+        Task<Tuple<long, IEnumerable<Borrowing>>> GetPastBorrowings(int index, int count);
+
+		Task<Tuple<long, IEnumerable<Contact>>> GetContacts(int index, int count);
+
 	}
 }
 

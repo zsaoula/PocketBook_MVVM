@@ -32,6 +32,83 @@ namespace StubLib
             Favorites = new ReadOnlyCollection<Book>(favorites);
             Books = new ReadOnlyCollection<Book>(books);
             Borrowings = new ReadOnlyCollection<Borrowing>(borrowings);
+            Loans = new ReadOnlyCollection<Loan>(loans);
+            Contacts = new ReadOnlyCollection<Contact>(contacts);
+
+            contacts.AddRange(new Contact[]
+            {
+                new Contact { Id = "/contacts/01", FirstName = "Audrey", LastName = "Pouclet" },
+                new Contact { Id = "/contacts/02", FirstName = "Malika", LastName = "More" },
+                new Contact { Id = "/contacts/03", FirstName = "Antoine" },
+            });
+            books.AddRange(new Book[]
+            {
+                LibraryMgr.GetBookById("/books/OL25910297M").Result,
+                LibraryMgr.GetBookById("/books/OL26210208M").Result,
+                LibraryMgr.GetBookById("/books/OL27258011M").Result,
+                LibraryMgr.GetBookById("/books/OL28294024M").Result,
+                LibraryMgr.GetBookById("/books/OL28639494M").Result,
+                LibraryMgr.GetBookById("/books/OL35699439M").Result,
+                LibraryMgr.GetBookById("/books/OL37758347M").Result,
+                LibraryMgr.GetBookById("/books/OL38218739M").Result,
+                LibraryMgr.GetBookById("/books/OL38586212M").Result,
+                LibraryMgr.GetBookById("/books/OL8839071M").Result,
+                LibraryMgr.GetBookById("/books/OL8198056M").Result,
+            });
+            books[0].Status = Status.Finished;
+            books[0].UserNote = "Super bouquin de SF !";
+            books[0].UserRating = 4.5f;
+            loans.Add(new Loan { Id = "/loans/01", Book = books[0], Loaner = contacts[0], LoanedAt = new DateTime(2022, 7, 12), ReturnedAt = new DateTime(2023, 9, 1) });
+            books[1].Status = Status.ToBeRead;
+            books[2].Status = Status.Finished;
+            books[2].UserNote = "Des nouvelles de SF. Super auteur à découvrir !";
+            books[2].UserRating = 4.8f;
+            books[3].Status = Status.Finished;
+            books[3].UserRating = 4.0f;
+            loans.Add(new Loan { Id = "/loans/02", Book = books[3], Loaner = contacts[2], LoanedAt = new DateTime(2020, 12, 23), ReturnedAt = new DateTime(2021, 8, 13) } );
+            books[4].Status = Status.Finished;
+            books[4].UserNote = "Déjà moins connu que le premier, et pourtant...";
+            books[4].UserRating = 4.2f;
+            books[5].Status = Status.Finished;
+            books[5].UserNote = "Coup de coeur. Poétique, anarchique, philosophique... + SF. Du Deleuze et du Foucault chez Damasio";
+            books[5].UserRating = 4.9f;
+            books[6].Status = Status.NotRead;
+            books[7].Status = Status.Finished;
+            books[7].UserRating = 4.9f;
+            books[7].UserNote = "Chef d'oeuvre";
+            books[8].Status = Status.Finished;
+            books[8].UserRating = 4.2f;
+            books[8].UserNote = "Des nouvelles très réussies dont Rapport Minoritaire";
+            books[9].Status = Status.ToBeRead;
+            books[9].Status = Status.Reading;
+
+            borrowings.Add(new Borrowing
+            {
+                Id = "/borrowing/01", Owner = contacts[0],
+                Book = LibraryMgr.GetBookById("/books/OL27328194M").Result,
+                BorrowedAt = new DateTime(2023, 9, 7)
+            });
+            borrowings.Add(new Borrowing
+            {
+                Id = "/borrowing/02", Owner = contacts[1],
+                Book = LibraryMgr.GetBookById("/books/OL27989051M").Result,
+                BorrowedAt = new DateTime(2022, 7, 7),
+                ReturnedAt = new DateTime(2023, 3, 1)
+            });
+            borrowings.Add(new Borrowing
+            {
+                Id = "/borrowing/03", Owner = contacts[1],
+                Book = LibraryMgr.GetBookById("/books/OL35698073M").Result,
+                BorrowedAt = new DateTime(2022, 7, 7),
+                ReturnedAt = new DateTime(2022, 9, 1)
+            });
+            borrowings.Add(new Borrowing
+            {
+                Id = "/borrowing/04", Owner = contacts[1],
+                Book = LibraryMgr.GetBookById("/books/OL35698083M").Result,
+                BorrowedAt = new DateTime(2022, 7, 7),
+                ReturnedAt = new DateTime(2023, 8, 30)
+            });
 		}
 
         public Task<Book> AddBook(Book book)
@@ -309,6 +386,35 @@ namespace StubLib
         public Task<Tuple<long, IEnumerable<Book>>> GetBooksFromCollection(int index, int count, string sort = "")
         {
             return OrderBooks(Books, index, count, sort);
+        }
+
+        public Task<Tuple<long, IEnumerable<Loan>>> GetCurrentLoans(int index, int count)
+        {
+            var currentLoans = Loans.Where(l => !l.ReturnedAt.HasValue);
+            return Task.FromResult(Tuple.Create(currentLoans.LongCount(), currentLoans.Skip(index*count).Take(count)));
+        }
+
+        public Task<Tuple<long, IEnumerable<Loan>>> GetPastLoans(int index, int count)
+        {
+            var currentLoans = Loans.Where(l => l.ReturnedAt.HasValue);
+            return Task.FromResult(Tuple.Create(currentLoans.LongCount(), currentLoans.Skip(index*count).Take(count)));
+        }
+
+        public Task<Tuple<long, IEnumerable<Borrowing>>> GetCurrentBorrowings(int index, int count)
+        {
+            var currentBorrowings = Borrowings.Where(l => !l.ReturnedAt.HasValue);
+            return Task.FromResult(Tuple.Create(currentBorrowings.LongCount(), currentBorrowings.Skip(index*count).Take(count)));
+        }
+
+        public Task<Tuple<long, IEnumerable<Borrowing>>> GetPastBorrowings(int index, int count)
+        {
+            var currentBorrowings = Borrowings.Where(l => l.ReturnedAt.HasValue);
+            return Task.FromResult(Tuple.Create(currentBorrowings.LongCount(), currentBorrowings.Skip(index*count).Take(count)));
+        }
+
+        public Task<Tuple<long, IEnumerable<Contact>>> GetContacts(int index, int count)
+        {
+            return Task.FromResult(Tuple.Create(Contacts.LongCount(), Contacts.Skip(index*count).Take(count)));
         }
     }
 }

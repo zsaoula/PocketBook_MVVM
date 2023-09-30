@@ -57,6 +57,10 @@ namespace Model
 			return UserLibraryManager.AddBook(id);
 		}
 
+		public async Task<Book> GetBookByIdFromCollection(string id)
+			=> await UserLibraryManager.GetBookById(id);
+
+
 		public Task<Book> UpdateBook(Book book)
 		{
 			return UserLibraryManager.UpdateBook(book);
@@ -65,6 +69,36 @@ namespace Model
 		public Task<(long count, IEnumerable<Book> books)> GetBooksFromCollection(int index, int count, string sort = "")
 		{
 			var result = UserLibraryManager.GetBooksFromCollection(index, count, sort).Result;
+			return Task.FromResult((result.Item1, result.Item2));
+		}
+
+		public Task<(long count, IEnumerable<Contact> contacts)> GetContacts(int index, int count)
+		{
+			var result = UserLibraryManager.GetContacts(index, count).Result;
+			return Task.FromResult((result.Item1, result.Item2));
+		}
+
+		public Task<(long count, IEnumerable<Loan> loans)> GetCurrentLoans(int index, int count)
+		{
+			var result = UserLibraryManager.GetCurrentLoans(index, count).Result;
+			return Task.FromResult((result.Item1, result.Item2));
+		}
+
+		public Task<(long count, IEnumerable<Loan> loans)> GetPastLoans(int index, int count)
+		{
+			var result = UserLibraryManager.GetPastLoans(index, count).Result;
+			return Task.FromResult((result.Item1, result.Item2));
+		}
+
+		public Task<(long count, IEnumerable<Borrowing> borrowings)> GetCurrentBorrowings(int index, int count)
+		{
+			var result = UserLibraryManager.GetCurrentBorrowings(index, count).Result;
+			return Task.FromResult((result.Item1, result.Item2));
+		}
+
+		public Task<(long count, IEnumerable<Borrowing> borrowings)> GetPastBorrowings(int index, int count)
+		{
+			var result = UserLibraryManager.GetPastBorrowings(index, count).Result;
 			return Task.FromResult((result.Item1, result.Item2));
 		}
 	}
