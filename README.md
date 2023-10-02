@@ -1,10 +1,41 @@
 # PocketBook
 
-# TP2 : MVVM
+# TP2 : MVVM (partie 2)
 _à terminer pour le 15 octobre 2023 - 23h59_
 
-🚧🚧🚧🚧🚧🚧 En construction : l'énoncé sera terminé plus tard  
-🚧🚧🚧🚧🚧🚧 En construction : le **Modèle** sera terminé plus tard
+🚧 En construction : le **Modèle** est terminé à plus de 95%. Seules des modifications mineures peuvent être intégrées
+
+## Modifications à prendre en compte :
+- le **Stub** est modifié et _doit_ fonctionner sans avoir à utiliser la propriété ```BasePath```, aussi bien en Console qu'avec MAUI
+- le **Model** prend en charge maintenant deux services : ```ILibraryManager``` doit permettre de gérer l'intégralité des livres, et ```IUserLibraryManager``` doit permettre de gérer la bibliothèque personnelle de l'utilisateur. Le **Stub** fournit de quoi simuler leur utilisation.
+
+## Ajout dans l'énoncé
+
+L'application doit maintenant permettre de naviguer sur toutes les pages et l'utilisateur doit pouvoir :
+- changer le statut de lecture d'un livre,
+- ajouter un livre aux favoris,
+- filtrer les livres par **Auteur**, **Date de publication**, **Note**
+- ajouter un livre à sa collection en saisissant l'ISBN (les vues seront à ajouter)
+- supprimer un livre
+- prêter un livre (et ajouter un contact si besoin)
+- consulter la liste des livres prêtés. 
+
+> # Note : les TP3 et TP4 peuvent être faits dans le désordre.  
+> ### Mais pour pouvoir réaliser les TP3 et TP4, vous devez au préalable faire valider les bases du TP2 à votre enseignant.
+
+# TP3 : utilisation du MVVM Community Toolkit
+
+Modifiez l'intégralité de votre code pour que votre application utilise désormais le MVVM Community Toolkit à la place de votre toolkit maison.  
+
+# TP4 : utilisation de la caméra comme scanner d'ISBN
+
+Ajoutez les vues et les VM nécessaires pour permettre le scan de code-barres afin d'ajouter de nouveaux livres, et la recherche en ligne (via le web service).  
+
+-----------------------------------------------------------
+-----------------------------------------------------------
+
+# TP2 : MVVM
+_à terminer pour le 15 octobre 2023 - 23h59_
 
 L'objectif de cette partie est de relier les vues (_Views_) et le modèle (_Model_) en respectant le patron d'architecture **MVVM** (_Model-View-ViewModel_).  
 Vous devrez réaliser les étapes suivantes (je vous suggère de les réaliser dans cet ordre) :  
@@ -121,33 +152,29 @@ Book --> "*" Author : Authors
 
 class IUserLibraryManager {
     <<interface>>
-    +AddBook(Book book) : bool
-    +AddBook(string id) : bool
-    +AddBookByIsbn(string isbn) : bool
-    +RemoveBook(Book book) : bool
-    +RemoveBook(string id) : bool
-    +RemoveBook(string id) : bool
-    +ChangeStatus(Book book, Status status)
-    +ChangeStatus(string bookId, Status status)
-    +AddToFavorites(Book book) : bool
-    +AddToFavorites(string bookId) : bool
-    +RemoveFromFavorites(Book book) : bool
-    +RemoveFromFavorites(string bookId) : bool
-    +AddTag(Book book, string tag)
-    +AddTag(string bookId, string tag)
-    +AddRating(Book book, float rating)
-    +AddRating(string bookId, float rating)
-    +RemoveRating(Book book)
-    +RemoveRating(string bookdId)
-    +AddNote(Book book, string note)
-    +AddNote(string bookId, string note)
-    +RemoveNote(Book book)
-    +RemoveNote(string bookId)
-    +AddContact()
-    +LendBook(Book book, Contact contact)
-    +GetBackBook(Book book)
-    +BorrowBook(Book book, Contact owner)
-    +GiveBackBook(Book book)
+    +AddBook(Book book) : Task<Book>
+    +AddBook(string id) : Task<Book>
+    +AddBookByIsbn(string isbn) : Task<Book>
+    +RemoveBook(Book book) : Task<bool>
+    +RemoveBook(string id) : Task<bool>
+    +RemoveBook(string id) : Task<bool>
+    +AddToFavorites(Book book) : Task<bool>
+    +AddToFavorites(string bookId) : Task<bool>
+    +RemoveFromFavorites(Book book) : Task<bool>
+    +RemoveFromFavorites(string bookId) : Task<bool>
+    +UpdateBook(Book updatedBook) : Task<Book>
+    +AddContact(Contact contact) : Task<Contact>
+    +RemoveContact(Contact contact) : Task<bool>
+    +LendBook(Book book, Contact contact, DateTime? loanDate) : Task<bool>
+    +GetBackBook(Book book, DateTime? returnedDate) : Task<bool>
+    +BorrowBook(Book book, Contact owner, DateTime? borrowedDate) : Task<bool>
+    +GiveBackBook(Book book, DateTime? returnedDate) : Task<bool>
+
+    +GetCurrentLoans(int index, int count)
+    +GetPastLoans(int index, int count)
+    +GetCurrentBorrowings(int index, int count)
+    +GetPastBorrowings(int index, int count)
+    +GetContacts(int index, int count)
 }
 
 class ILibraryManager {
