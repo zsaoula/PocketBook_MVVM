@@ -19,6 +19,7 @@ L'application doit maintenant permettre de naviguer sur toutes les pages et l'ut
 - supprimer un livre
 - prêter un livre (et ajouter un contact si besoin)
 - consulter la liste des livres prêtés. 
+Lors de la consultation des livres, il faudra gérer la pagination pour que l'on puisse limiter l'affichage à n (5, 10, 20,...) livres par page.  
 
 > # Note : les TP3 et TP4 peuvent être faits dans le désordre.  
 > ### Mais pour pouvoir réaliser les TP3 et TP4, vous devez au préalable faire valider les bases du TP2 à votre enseignant. Si celui-ci n'est pas exploitable à la date de rendu demandée, celle-ci est repoussée au 22 octobre 23h59. Le TP2 est prioritaire sur les TP3 et 4.  
