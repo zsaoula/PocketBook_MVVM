@@ -21,13 +21,15 @@ L'application doit maintenant permettre de naviguer sur toutes les pages et l'ut
 - consulter la liste des livres prêtés. 
 
 > # Note : les TP3 et TP4 peuvent être faits dans le désordre.  
-> ### Mais pour pouvoir réaliser les TP3 et TP4, vous devez au préalable faire valider les bases du TP2 à votre enseignant.
+> ### Mais pour pouvoir réaliser les TP3 et TP4, vous devez au préalable faire valider les bases du TP2 à votre enseignant. Si celui-ci n'est pas exploitable à la date de rendu demandée, celle-ci est repoussée au 22 octobre 23h59. Le TP2 est prioritaire sur les TP3 et 4.  
 
 # TP3 : utilisation du MVVM Community Toolkit
+_à terminer pour le 22 octobre 2023 - 23h59_  
 
 Modifiez l'intégralité de votre code pour que votre application utilise désormais le MVVM Community Toolkit à la place de votre toolkit maison.  
 
 # TP4 : utilisation de la caméra comme scanner d'ISBN
+_à terminer pour le 22 octobre 2023 - 23h59_  
 
 Ajoutez les vues et les VM nécessaires pour permettre le scan de code-barres afin d'ajouter de nouveaux livres, et la recherche en ligne (via le web service).  
 
