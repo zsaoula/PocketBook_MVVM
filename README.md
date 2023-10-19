@@ -1,10 +1,44 @@
 # PocketBook
 
-# TP2 : MVVM
+# TP2 : MVVM (partie 2)
 _à terminer pour le 15 octobre 2023 - 23h59_
 
-🚧🚧🚧🚧🚧🚧 En construction : l'énoncé sera terminé plus tard  
-🚧🚧🚧🚧🚧🚧 En construction : le **Modèle** sera terminé plus tard
+🚧 En construction : le **Modèle** est terminé à plus de 95%. Seules des modifications mineures peuvent être intégrées
+
+## Modifications à prendre en compte :
+- le **Stub** est modifié et _doit_ fonctionner sans avoir à utiliser la propriété ```BasePath```, aussi bien en Console qu'avec MAUI
+- le **Model** prend en charge maintenant deux services : ```ILibraryManager``` doit permettre de gérer l'intégralité des livres, et ```IUserLibraryManager``` doit permettre de gérer la bibliothèque personnelle de l'utilisateur. Le **Stub** fournit de quoi simuler leur utilisation.
+
+## Ajout dans l'énoncé
+
+L'application doit maintenant permettre de naviguer sur toutes les pages et l'utilisateur doit pouvoir :
+- changer le statut de lecture d'un livre,
+- ajouter un livre aux favoris,
+- filtrer les livres par **Auteur**, **Date de publication**, **Note**
+- ajouter un livre à sa collection en saisissant l'ISBN (les vues seront à ajouter)
+- supprimer un livre
+- prêter un livre (et ajouter un contact si besoin)
+- consulter la liste des livres prêtés. 
+Lors de la consultation des livres, il faudra gérer la pagination pour que l'on puisse limiter l'affichage à n (5, 10, 20,...) livres par page.  
+
+> # Note : les TP3 et TP4 peuvent être faits dans le désordre.  
+> ### Mais pour pouvoir réaliser les TP3 et TP4, vous devez au préalable faire valider les bases du TP2 à votre enseignant. Si celui-ci n'est pas exploitable à la date de rendu demandée, celle-ci est repoussée au 22 octobre 23h59. Le TP2 est prioritaire sur les TP3 et 4.  
+
+# TP3 : utilisation du MVVM Community Toolkit
+_à terminer pour le 22 octobre 2023 - 23h59_  
+
+Modifiez l'intégralité de votre code pour que votre application utilise désormais le MVVM Community Toolkit à la place de votre toolkit maison.  
+
+# TP4 : utilisation de la caméra comme scanner d'ISBN
+_à terminer pour le 22 octobre 2023 - 23h59_  
+
+Ajoutez les vues et les VM nécessaires pour permettre le scan de code-barres afin d'ajouter de nouveaux livres, et la recherche en ligne (via le web service).  
+
+-----------------------------------------------------------
+-----------------------------------------------------------
+
+# TP2 : MVVM
+_à terminer pour le 15 octobre 2023 - 23h59_
 
 L'objectif de cette partie est de relier les vues (_Views_) et le modèle (_Model_) en respectant le patron d'architecture **MVVM** (_Model-View-ViewModel_).  
 Vous devrez réaliser les étapes suivantes (je vous suggère de les réaliser dans cet ordre) :  
@@ -24,6 +58,151 @@ Vous devrez réaliser les étapes suivantes (je vous suggère de les réaliser d
     - les auteurs (et le nombre de livres par auteur) lorsqu'on tape sur _Auteurs_, puis navigation vers la page des livres _BooksPage_ mais seulement avec les livres de l'auteur sélectionné,
     - les années de publication (et le nombre de livres par année) lorsqu'on tape sur _Date de publication_, puis navigation vers la page des livres _BooksPage_ mais seulement avec les livres publiés dans l'année sélectionné.  
   
+## Modèle
+
+```mermaid
+classDiagram
+direction LR
+class Book {
+    +Id : string
+    +Title : string
+    +Publishers : List~string~
+    +PublishDate : DateTime
+    +ISBN13 : string
+    +Series : List~string~
+    +NbPages : int
+    +Format : string
+    +ImageSmall : string
+    +ImageMedium : string
+    +ImageLarge : string
+}
+
+class Languages {
+    <<enum>>
+    Unknown,
+    French,
+}
+
+class Work {
+    +Id : string
+    +Description : string
+    +Title : string
+    +Subjects : List~string~
+}
+
+class Contributor {
+    +Name : string
+    +Role : string
+}
+
+class Author {
+    +Id : string
+    +Name : string
+    +ImageSmall : string
+    +ImageMedium : string
+    +ImageLarge : string
+    +Bio : string
+    +AlternateNames : List~string~
+    +BirthDate : DateTime?
+    +DeathDate : DateTime?
+}
+
+class Link {
+    +Title : string
+    +Url : string
+}
+
+class Ratings {
+    +Average : float
+    +Count : int
+}
+
+Book --> "1" Languages  : Language
+Book --> "*" Contributor : Contributors
+Author --> "*" Link : Links
+Work --> "*" Author : Authors
+Work --> "1" Ratings : Ratings
+Book --> "*" Author : Authors
+Book --> "*" Work : Works
+
+class Status {
+    <<enum>>
+    Unknown,
+    Finished,
+    Reading,
+    NotRead,
+    ToBeRead
+}
+
+class Contact{
+    +string Id;
+    +string FirstName;
+    +string LastName;
+}
+```  
+
+## Services & Interfaces
+```mermaid
+classDiagram
+direction LR
+Book --> "1" Languages  : Language
+Book --> "*" Contributor : Contributors
+Author --> "*" Link : Links
+Work --> "1" Ratings : Ratings
+Work --> "*" Author : Authors
+Book --> "*" Work : Works
+Book --> "*" Author : Authors
+
+class IUserLibraryManager {
+    <<interface>>
+    +AddBook(Book book) : Task<Book>
+    +AddBook(string id) : Task<Book>
+    +AddBookByIsbn(string isbn) : Task<Book>
+    +RemoveBook(Book book) : Task<bool>
+    +RemoveBook(string id) : Task<bool>
+    +RemoveBook(string id) : Task<bool>
+    +AddToFavorites(Book book) : Task<bool>
+    +AddToFavorites(string bookId) : Task<bool>
+    +RemoveFromFavorites(Book book) : Task<bool>
+    +RemoveFromFavorites(string bookId) : Task<bool>
+    +UpdateBook(Book updatedBook) : Task<Book>
+    +AddContact(Contact contact) : Task<Contact>
+    +RemoveContact(Contact contact) : Task<bool>
+    +LendBook(Book book, Contact contact, DateTime? loanDate) : Task<bool>
+    +GetBackBook(Book book, DateTime? returnedDate) : Task<bool>
+    +BorrowBook(Book book, Contact owner, DateTime? borrowedDate) : Task<bool>
+    +GiveBackBook(Book book, DateTime? returnedDate) : Task<bool>
+
+    +GetCurrentLoans(int index, int count)
+    +GetPastLoans(int index, int count)
+    +GetCurrentBorrowings(int index, int count)
+    +GetPastBorrowings(int index, int count)
+    +GetContacts(int index, int count)
+}
+
+class ILibraryManager {
+    <<interface>>
+    +GetBookById(string id)
+    +GetBookByIsbn(string isbn)
+    +GetBooksByTitle(string title, int index, int count, string sort)
+    +GetBooksByAuthorId(string authorId, int index, int count, string sort)
+    +GetBooksByAuthor(string author, int index, int count, string sort)
+    +GetAuthorById(string id)
+    +GetAuthorsByName(string substring, int index, int count, string sort)
+}
+
+class Status {
+    <<enum>>
+}
+
+IUserLibraryManager ..|> ILibraryManager
+IUserLibraryManager ..> Status
+IUserLibraryManager ..> Contact
+IUserLibraryManager ..> Book
+ILibraryManager ..> Book
+ILibraryManager ..> Author
+```
+
 # TO BE CONTINUED
 
 # TP1 : Pages & Views
