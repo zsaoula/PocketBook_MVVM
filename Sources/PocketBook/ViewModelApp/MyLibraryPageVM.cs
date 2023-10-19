@@ -1,13 +1,26 @@
-﻿using System;
+﻿using Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
+using ViewModelWrapper;
 
 namespace PocketBook.ViewModelApp
 {
-    internal class MyLibraryPageVM
+    public class MyLibraryPageVM
     {
+        public ICommand NavigatorToBooksPageCommand { get; set; }
+
+        public MyLibraryPageVM(NavigatorVM nav, ManagerVM managerVM) 
+        {
+            NavigatorToBooksPageCommand = new Command(execute: () =>
+            {
+                nav.NavigatorToBooksPageCommand.Execute(this);
+                managerVM.GetBooksCommand.Execute(this);
+            });
+        }
 
     }
 }

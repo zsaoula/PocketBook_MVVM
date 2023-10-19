@@ -1,7 +1,11 @@
 ﻿using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
+using Model;
 using PocketBook.Pages;
 using PocketBook.ViewModelApp;
+using StubLib;
+using ViewModelWrapper;
+using VMWrapper;
 
 namespace PocketBook;
 
@@ -38,6 +42,12 @@ public static class MauiProgram
 
 		builder.Services.AddSingleton<NavigatorVM>();
         builder.Services.AddSingleton<MyLibraryPage>();
+		builder.Services.AddScoped<ILibraryManager, LibraryStub>();
+        //builder.Services.AddScoped<IUserLibraryManager, UserLibraryStub>();
+        //builder.Services.AddSingleton<stub>
+        builder.Services.AddSingleton<Manager>();
+        builder.Services.AddSingleton<ManagerVM>();
+        builder.Services.AddSingleton<BooksPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

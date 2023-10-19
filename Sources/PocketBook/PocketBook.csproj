@@ -103,13 +103,14 @@
 	  <None Remove="Resources\Images\pardaillan.jpg" />
 	</ItemGroup>
 	<ItemGroup>
-	  <Folder Include="Pages\" />
-	</ItemGroup>
-	<ItemGroup>
 	  <BundleResource Include="Resources\Images\book_border.svg" />
 	  <BundleResource Include="Resources\Images\book_border.svg" />
 	  <BundleResource Include="Resources\Images\carabine.jpg" />
 	  <BundleResource Include="Resources\Images\pardaillan.jpg" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\Stub\Stub.csproj" />
+	  <ProjectReference Include="..\VMWrapper\VMWrapper.csproj" />
 	</ItemGroup>
 	<ItemGroup>
 	  <MauiXaml Update="Views\LibraryItemView.xaml">

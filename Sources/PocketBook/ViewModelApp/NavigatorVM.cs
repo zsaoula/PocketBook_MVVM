@@ -1,4 +1,6 @@
-﻿using System;
+﻿using PocketBook.Pages;
+using PocketBook.Views;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,8 +13,20 @@ namespace PocketBook.ViewModelApp
     {
         public ICommand NavigatorToBooksPageCommand { get; set; }
 
-        public NavigatorVM() { 
-            //NavigatorToBooksPageCommand = new ICommand(() => { (Application.Current as App).MainPage.Navigation });
+        public ICommand NavigatorToLoanPageCommand { get; set; }
+
+        public ICommand NavigatorToFilterPageCommand { get; set; }
+
+        public ICommand NavigatorToScanMenuPageCommand { get; set; }
+
+        public INavigation Navi => (App.Current as App).MainPage.Navigation;
+
+        public NavigatorVM()
+        {
+            NavigatorToBooksPageCommand = new Command(async () => await Navi.PushAsync(new BookPage()));
+            NavigatorToLoanPageCommand = new Command(async () => await Navi.PushAsync(new LoanPage()));
+            NavigatorToFilterPageCommand = new Command(async () => await Navi.PushAsync(new FilterPage()));
+            //NavigatorToScanMenuPageCommand = new Command(async () => await Navi.PushAsync(new ScanMenuView()));
         }
     }
 }

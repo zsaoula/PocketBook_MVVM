@@ -25,7 +25,7 @@
     </Shell.TitleView>
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Ajouter" Priority="1"
-                     Order="Primary" IconImageSource="plus.png"/>
+                     Order="Primary" IconImageSource="plus.png" Command="{Binding Navigator.NavigatorToBooksPageCommand}"/>
     </ContentPage.ToolbarItems>
             
         <Grid RowDefinitions="Auto, Auto, Auto, Auto"
@@ -34,145 +34,15 @@
             <Grid Grid.Row="1" Style="{StaticResource filterMenuGridStyle}">
                 <BoxView Style="{StaticResource dividerStyle}"
                             VerticalOptions="Start"/>
-                <VerticalStackLayout Margin="18, 0, 0, 0">
-                <views:LibraryItemView Icon="tray_2.png" Text="Tous" Count="45"/>
-                <views:LibraryItemView Icon="person_badge_clock.png" Text="En prêt" Count="1"/>
-                <views:LibraryItemView Icon="arrow_forward.png" Text="À lire plus tard"/>
-                <views:LibraryItemView Icon="eyeglasses.png" Text="Statut de lecture"/>
-                <views:LibraryItemView Icon="heart.png" Text="Favoris"/>
-                <views:LibraryItemView Icon="tag.png" Text="Statut de lecture"/>
-                <VerticalStackLayout>
-                        <Grid Style="{StaticResource filterElementGridStyle}">
-                            <Image Source="tray_2.png" Style="{StaticResource filterElementIconStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <Label Text="Tous" Grid.Column="1"
-                                    Style="{StaticResource filterElementLabelStyle}"/>
-                            <Label Text="45" Grid.Column="2"
-                                   Style="{StaticResource filterElementLabel2Style}"/>
-                            <Image Grid.Column="3" Style="{StaticResource filterChevronStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray600}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <BoxView Style="{StaticResource dividerStyle}"
-                                         VerticalOptions="End" Grid.ColumnSpan="4"
-                                         Margin="0, 0, -18, -8"/>
-                        </Grid>
-                        <BoxView Style="{DynamicResource divider}"/>
-                    </VerticalStackLayout>
-                    <VerticalStackLayout>
-                        <Grid Style="{StaticResource filterElementGridStyle}">
-                            <Image Source="person_badge_clock.png" Style="{StaticResource filterElementIconStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <Label Text="En prêt" Grid.Column="1"
-                                    Style="{StaticResource filterElementLabelStyle}"/>
-                            <Label Text="1" Grid.Column="2"
-                                   Style="{StaticResource filterElementLabel2Style}"/>
-                            <Image Grid.Column="3" Style="{StaticResource filterChevronStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray600}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <BoxView Style="{StaticResource dividerStyle}"
-                                         VerticalOptions="End" Grid.ColumnSpan="4"
-                                         Margin="0, 0, -18, -8"/>
-                        </Grid>
-                        <BoxView Style="{DynamicResource divider}"/>
-                    </VerticalStackLayout>
-                    <VerticalStackLayout>
-                        <Grid Style="{StaticResource filterElementGridStyle}">
-                            <Image Source="arrow_forward.png" Style="{StaticResource filterElementIconStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <Label Text="À lire plus tard" Grid.Column="1"
-                                    Style="{StaticResource filterElementLabelStyle}"/>
-                            <Label Grid.Column="2"
-                                   Style="{StaticResource filterElementLabel2Style}"/>
-                            <Image Grid.Column="3" Style="{StaticResource filterChevronStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray600}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <BoxView Style="{StaticResource dividerStyle}"
-                                         VerticalOptions="End" Grid.ColumnSpan="4"
-                                         Margin="0, 0, -18, -8"/>
-                        </Grid>
-                        <BoxView Style="{DynamicResource divider}"/>
-                    </VerticalStackLayout>
-                    <VerticalStackLayout>
-                        <Grid Style="{StaticResource filterElementGridStyle}">
-                            <Image Source="eyeglasses.png" Style="{StaticResource filterElementIconStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <Label Text="Statut de lecture" Grid.Column="1"
-                                    Style="{StaticResource filterElementLabelStyle}"/>
-                            <Label Grid.Column="2"
-                                   Style="{StaticResource filterElementLabel2Style}"/>
-                            <Image Grid.Column="3" Style="{StaticResource filterChevronStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray600}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <BoxView Style="{StaticResource dividerStyle}"
-                                         VerticalOptions="End" Grid.ColumnSpan="4"
-                                         Margin="0, 0, -18, -8"/>
-                        </Grid>
-                        <BoxView Style="{DynamicResource divider}"/>
-                    </VerticalStackLayout>
-                    <VerticalStackLayout>
-                        <Grid Style="{StaticResource filterElementGridStyle}">
-                            <Image Source="heart.png" Style="{StaticResource filterElementIconStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <Label Text="Favoris" Grid.Column="1"
-                                    Style="{StaticResource filterElementLabelStyle}"/>
-                            <Label Grid.Column="2"
-                                   Style="{StaticResource filterElementLabel2Style}"/>
-                            <Image Grid.Column="3" Style="{StaticResource filterChevronStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray600}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <BoxView Style="{StaticResource dividerStyle}"
-                                         VerticalOptions="End" Grid.ColumnSpan="4"
-                                         Margin="0, 0, -18, -8"/>
-                        </Grid>
-                        <BoxView Style="{DynamicResource divider}"/>
-                    </VerticalStackLayout>
-                    <VerticalStackLayout>
-                        <Grid Style="{StaticResource filterElementGridStyle}">
-                            <Image Source="tag.png" Style="{StaticResource filterElementIconStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <Label Text="Étiquettes" Grid.Column="1"
-                                    Style="{StaticResource filterElementLabelStyle}"/>
-                            <Label Grid.Column="2"
-                                   Style="{StaticResource filterElementLabel2Style}"/>
-                            <Image Grid.Column="3" Style="{StaticResource filterChevronStyle}">
-                                <Image.Behaviors>
-                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray600}}"/>
-                                </Image.Behaviors>
-                            </Image>
-                            <BoxView Style="{StaticResource dividerStyle}"
-                                         VerticalOptions="End" Grid.ColumnSpan="4"
-                                         Margin="0, 0, -18, -8"/>
-                        </Grid>
-                        <BoxView Style="{DynamicResource divider}"/>
-                    </VerticalStackLayout>
+            <VerticalStackLayout Margin="18, 0, 0, 0">
+                <views:LibraryItemView Icon="tray_2.png" Text="Tous" Count="45" Command="{Binding LibraryPageVM.NavigatorToBooksPageCommand}"/>
+                <!--<views:LibraryItemView Icon="tray_2.png" Text="Tous" Count="45" Command="{Binding Navigator.NavigatorToBooksPageCommand}"/>-->
+                <views:LibraryItemView Icon="person_badge_clock.png" Text="En prêt" Count="1" Command="{Binding Navigator.NavigatorToLoanPageCommand}"/>
+                <views:LibraryItemView Icon="arrow_forward.png" Text="À lire plus tard" Command="{Binding Navigator.NavigatorToFilterPageCommand}"/>
+                <views:LibraryItemView Icon="eyeglasses.png" Text="Statut de lecture" Command="{Binding Navigator.NavigatorToFilterPageCommand}"/>
+                <views:LibraryItemView Icon="heart.png" Text="Favoris" Command="{Binding Navigator.NavigatorToFilterPageCommand}"/>
+                <views:LibraryItemView Icon="tag.png" Text="Statut de lecture" Command="{Binding Navigator.NavigatorToFilterPageCommand}"/>
+            
                 </VerticalStackLayout>
                 <BoxView  Style="{StaticResource dividerStyle}"
                             VerticalOptions="End"/>
