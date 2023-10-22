@@ -8,24 +8,83 @@ namespace ViewModelWrapper
 {
     public class ManagerVM : BaseViewModel<Manager>
     {
-        public ReadOnlyObservableCollection<BookVM> Books { get; set; }
+        //collections
+        //public ReadOnlyObservableCollection<BookVM> Books { get; set; }
 
-        private readonly ObservableCollection<BookVM> books = new ObservableCollection<BookVM>();
+        //private readonly ObservableCollection<BookVM> books = new ObservableCollection<BookVM>();
+        public ObservableCollection<IGrouping<string, BookVM>> Books { get; private set; } = new();
 
-        public RelayCommand<string> GetBooksCommand { get; set; }
+        public BookVM Book { get; private set; }
+
+        //commands
+        public ICommand GetBooksCommand { get; set; }
+
+
+        public ICommand GetCurrentBookCommand { get; set; }
+
+        public ICommand GetBooksByAuthorCommand { get; set; }
+
+        public ICommand ChangeStatusCommand { get; set; }
 
         public int count { get; set; }
         public int index { get; set; }
+        public long nbBooks { get; set; }
         public string title { get; set; }
 
-        public ManagerVM(Manager model)
+        public ManagerVM(Manager model): base(model)
         {
-            GetBooksCommand = new RelayCommand<string>(() => this.Books = (ReadOnlyObservableCollection<BookVM>)model.GetBooksByTitle(this.title, this.index, this.count).Result.books.Select(book => new BookVM()));
-            GetBooksCommand.Execute(this);
-            Books = new ReadOnlyObservableCollection<BookVM>(books);
+            GetBooksCommand = new AsyncRelayCommand(GetBooks);
+            GetCurrentBookCommand = new AsyncRelayCommand<BookVM>(SetCurrentBook);
+            GetBooksByAuthorCommand = new AsyncRelayCommand<string>(GetBooksByAuthor);
+            ChangeStatusCommand = new AsyncRelayCommand(ChangeStatus);
 
-            //GetBooksCommand = new Command(() => this.booksVM = this.manager.GetBooksByTitle(this.title,this.index,this.count).Result.books.Select(book => new BookVM(book)));
-         
+        }
+
+        public ManagerVM(ILibraryManager libMgr, IUserLibraryManager userLibMgr) : this(new Manager(libMgr, userLibMgr)) { }
+
+        private async Task GetBooks()
+        {
+            var result = await Model.GetBooksFromCollection(0, 100);
+            var list = result.books.Select(b => new BookVM(b));
+            this.nbBooks = result.count;
+            this.Books = new ObservableCollection<IGrouping<string, BookVM>>(list.GroupBy(b => b.Author));
+
+        }
+
+        private async Task GetBooksByAuthor(string nameAuthor)
+        {
+            var result = await Model.GetBooksByAuthor(nameAuthor,0,100);
+            var list = result.books.Select(b => new BookVM(b));
+            this.nbBooks = result.count;
+            this.Books = new ObservableCollection<IGrouping<string, BookVM>>(list.GroupBy(b => b.Author));
+
+        }
+
+        private async Task SetCurrentBook(BookVM book)
+        {
+            this.Book = book;
+
+        }
+
+        private async Task ChangeStatus()
+        {
+            switch(this.Book.Status)
+            {
+                case "Inconnu":
+                    this.Book.Status = "Terminé";
+                    break;
+                case "Terminé":
+                    this.Book.Status = "Lu"; break;
+                case "Lu":
+                    this.Book.Status = "Pas lu"; break;
+                case "Pas lu":
+                    this.Book.Status = "A lire"; break;
+                case "A lire":
+                    this.Book.Status = "Terminé"; break;
+                default:
+                    this.Book.Status = "Inconnu"; break;
+            }
+
         }
     }
 }

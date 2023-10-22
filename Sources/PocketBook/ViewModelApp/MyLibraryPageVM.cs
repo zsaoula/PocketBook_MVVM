@@ -13,11 +13,19 @@ namespace PocketBook.ViewModelApp
     {
         public ICommand NavigatorToBooksPageCommand { get; set; }
 
+        public ICommand NavigatorToFilterPageCommand { get; set; }
+
         public MyLibraryPageVM(NavigatorVM nav, ManagerVM managerVM) 
         {
             NavigatorToBooksPageCommand = new Command(execute: () =>
             {
                 nav.NavigatorToBooksPageCommand.Execute(this);
+                managerVM.GetBooksCommand.Execute(this);
+            });
+
+            NavigatorToFilterPageCommand = new Command(execute: () =>
+            {
+                nav.NavigatorToFilterPageCommand.Execute(this);
                 managerVM.GetBooksCommand.Execute(this);
             });
         }

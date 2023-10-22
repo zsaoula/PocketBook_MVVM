@@ -3,14 +3,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="PocketBook.Pages.FilterPage"
-             Title="FilterPage">
+             Title="FilterPage"
+             x:Name="root">
         <Grid RowDefinitions="Auto, *">
             <SearchBar Placeholder="Rechercher"
                        Style="{StaticResource searchBarStyle}"/>
             <CollectionView Grid.Row="1"
+                            x:Name="CollectionViewAuthors"
+                            SelectionMode="Single"
+                            SelectionChangedCommand="{Binding filter.GetBooksByAuthorCommand, Source={x:Reference root}}"
+                            SelectionChangedCommandParameter="{Binding SelectedItem, Source={x:Reference CollectionViewAuthors}}"
                             ItemTemplate="{StaticResource filterItemTemplate}">
-                <CollectionView.ItemsSource>
-                    <x:Array Type="{x:Type x:String}">
+            <!--<CollectionView.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
                         <x:String>Alain Damasio</x:String>
                         <x:String>Cixin Liu</x:String>
                         <x:String>Daniel Pennac</x:String>
@@ -38,7 +43,7 @@
                         <x:String>William Shakespeare</x:String>
                         <x:String>Yves Bonnefoy</x:String>
                     </x:Array>
-                </CollectionView.ItemsSource>
+                </CollectionView.ItemsSource>-->
             </CollectionView>
         </Grid>
 </ContentPage>

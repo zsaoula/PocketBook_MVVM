@@ -43,11 +43,19 @@ public static class MauiProgram
 		builder.Services.AddSingleton<NavigatorVM>();
         builder.Services.AddSingleton<MyLibraryPage>();
 		builder.Services.AddScoped<ILibraryManager, LibraryStub>();
-        //builder.Services.AddScoped<IUserLibraryManager, UserLibraryStub>();
+        builder.Services.AddScoped<IUserLibraryManager, UserLibraryStub>();
         //builder.Services.AddSingleton<stub>
         builder.Services.AddSingleton<Manager>();
-        builder.Services.AddSingleton<ManagerVM>();
-        builder.Services.AddSingleton<BooksPage>();
+        builder.Services.AddSingleton<ManagerVM>(provider =>
+        {
+            // Utilisez le fournisseur (provider) pour résoudre la dépendance de Manager.
+            var manager = provider.GetRequiredService<Manager>();
+
+            // Créez une instance de ManagerVM en passant la dépendance Manager.
+            return new ManagerVM(manager);
+        });
+        //builder.Services.AddSingleton<BooksPageVM>();
+        //builder.Services.AddSingleton<BooksPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

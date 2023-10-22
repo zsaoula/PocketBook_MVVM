@@ -4,7 +4,8 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="PocketBook.Pages.BookPage"
              xmlns:views="clr-namespace:PocketBook.Views"
-             Title="BookPage">
+             Title="BookPage"
+             x:Name="root">
     <ContentPage.Resources>
         <Style TargetType="BoxView" BasedOn="{StaticResource dividerStyle}">
             <Setter Property="Margin" Value="10, 1, 0, 0"/>
@@ -21,7 +22,7 @@
                 <views:ImageBookView Grid.RowSpan="2"
                                      VerticalOptions="Center"
                                      HeightRequest="127" Margin="8, 1, 0, 0"/>
-                <Label Text="La horde du contrevent"
+                <Label Text="{Binding mgr.Book.Title}"
                        Style="{StaticResource bookTitleStyle}"
                        Grid.Column="1"/>
                 <views:StarsView Grid.Column="1" Grid.Row="1"
@@ -43,7 +44,7 @@
             </Grid>
             <BoxView/>
             <Label Text="Auteur" Style="{StaticResource smallTitleStyle}"/>
-            <Label Text="Alain Damasio"
+            <Label Text="{Binding mgr.Book.Author}"
                    Style="{StaticResource bookDataStyle}"/>
             <BoxView/>
             <Label Text="Maison d'édition" Style="{StaticResource smallTitleStyle}"/>
@@ -76,12 +77,12 @@
                 </Grid>
             </VerticalStackLayout>
             <BoxView/>
-            <Label Text="Statut de lecture" Style="{StaticResource smallTitleStyle}"/>
+            <Label Text="{Binding mgr.Book.Status}" Style="{StaticResource smallTitleStyle}"/>
             <VerticalStackLayout Style="{StaticResource bookDataVStackStyle}">
                 <Grid ColumnDefinitions="*, *" Style="{StaticResource bookDataGridStyle}">
                     <Label Text="Statut"
                            Style="{StaticResource bookDataStyle2Label}"/>
-                    <Label Text="Non lu" Grid.Column="1"
+                    <Label Text="{Binding mgr.Book.Status}" Grid.Column="1"
                            Style="{StaticResource bookDataStyle2Value}"/>
                 </Grid>
             </VerticalStackLayout>
@@ -122,6 +123,12 @@
                     <BoxView Grid.Row="1" Grid.ColumnSpan="2"/>
                 </Grid>
                 <Grid ColumnDefinitions="57, *" RowDefinitions="42, Auto">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding mgr.ChangeStatusCommand, Source={x:Reference root}}">
+
+                        </TapGestureRecognizer>
+                    </Grid.GestureRecognizers>
+                    <!--<Button Background="Transparent" Command="{Binding mgr.ChangeStatusCommand, Source={x:Reference root}}" />-->
                     <Image Source="eyeglasses.png" HorizontalOptions="Center"
                             WidthRequest="26">
                         <Image.Behaviors>
@@ -131,7 +138,8 @@
                     <Label Grid.Column="1"
                             Text="Changer le statut de lecture"
                             Style="{StaticResource bookActionStyle}"/>
-                    <BoxView Grid.Row="1" Grid.ColumnSpan="2"/>
+                    <BoxView Grid.Row="1" Grid.ColumnSpan="2">
+                    </BoxView>
                 </Grid>
                 <Grid ColumnDefinitions="57, *" RowDefinitions="42, Auto">
                         <Image Source="person.png" HorizontalOptions="Center"

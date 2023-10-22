@@ -11,21 +11,25 @@ namespace ToolKitMVVM_PocketBook
     public class ObservableObject : INotifyPropertyChanged
     {
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected bool SetProperty<T>(ref T member, T value, [CallerMemberName] string propertyName = null)
-        {
-            if (Equals(member, value))
-                return false;
-
-            member = value;
-            OnPropertyChanged(propertyName);
-            return true;
-        }
-
-        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected void OnPropertyChanged(string propertyName = "")
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        protected virtual void SetProperty<T>(T field, Action action, T value, [CallerMemberName] string propertyName = "")
+        //where T IEquatable
+        {
+            if (EqualityComparer<T>.Default.Equals(field, value)) return;
+            action();
+            OnPropertyChanged(propertyName);
+        }
+        protected virtual void SetProperty<T>(ref T field, T value, [CallerMemberName] string propertyName = "")
+        {
+            if (EqualityComparer<T>.Default.Equals(field, value)) return;
+            field = value;
+            OnPropertyChanged(propertyName);
         }
     }
 }

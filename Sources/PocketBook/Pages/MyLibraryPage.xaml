@@ -53,7 +53,10 @@
                 <BoxView Style="{StaticResource dividerStyle}"
                          VerticalOptions="Start"/>
                 <VerticalStackLayout Margin="18, 0, 0, 0">
-                    <VerticalStackLayout>
+                <views:LibraryItemView Icon="person.png" Text="Auteur" Count="1" Command="{Binding LibraryPageVM.NavigatorToFilterPageCommand}"/>
+                <views:LibraryItemView Icon="calendar.png" Text="Date de publication" Count="1" Command="{Binding Navigator.NavigatorToLoanPageCommand}"/>
+                <views:LibraryItemView Icon="sparkles.png" Text="Note" Count="1" Command="{Binding Navigator.NavigatorToLoanPageCommand}"/>
+                <!--<VerticalStackLayout>
                         <Grid Style="{StaticResource filterElementGridStyle}">
                             <Image Source="person.png" Style="{StaticResource filterElementIconStyle}">
                                 <Image.Behaviors>
@@ -118,7 +121,7 @@
                                          Margin="0, 0, -18, -8"/>
                         </Grid>
                         <BoxView Style="{DynamicResource divider}"/>
-                    </VerticalStackLayout>
+                    </VerticalStackLayout>-->
                 </VerticalStackLayout>
                 <BoxView Style="{StaticResource dividerStyle}"
                          VerticalOptions="End"/>

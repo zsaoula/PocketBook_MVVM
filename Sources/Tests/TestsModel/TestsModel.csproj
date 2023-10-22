@@ -10,5 +10,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Model\Model.csproj" />
     <ProjectReference Include="..\..\Stub\Stub.csproj" />
+    <ProjectReference Include="..\..\VMWrapper\VMWrapper.csproj" />
   </ItemGroup>
 </Project>

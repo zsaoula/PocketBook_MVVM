@@ -1,5 +1,7 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using Model;
+using System.Collections.ObjectModel;
+using ViewModelWrapper;
 using static System.Console;
 
 WriteLine("Test LibraryStub.GetBookByISBN");
@@ -15,6 +17,28 @@ var book2 = await manager.GetBookByISBN("9782330033118");
 WriteLine(book2.Title);
 WriteLine(new string('*', WindowWidth));
 WriteLine();
+
+WriteLine("Test Grouped List Authors");
+ObservableCollection<IGrouping<string, BookVM>> booksVM = new();
+var result = await manager.GetBooksFromCollection(0, 100);
+WriteLine($"Titre");
+foreach (var group in result.books)
+{
+
+    Console.WriteLine($"Titre : {group.Title}");
+
+}
+var list = result.books.Select(b => new BookVM(b));
+booksVM = new ObservableCollection<IGrouping<string, BookVM>>(list.GroupBy(b => b.Author));
+foreach (var group in booksVM)
+{
+    Console.WriteLine($"Auteur : {group.Key}");
+    foreach (var b in group)
+    {
+        Console.WriteLine($"Titre : {b.Title}");
+    }
+}
+WriteLine(new string('*', WindowWidth));
 
 WriteLine("Test Manager.GetBooksByAuthor");
 var booksFromHerbert = await manager.GetBooksByAuthor("herbert", 0, 10);

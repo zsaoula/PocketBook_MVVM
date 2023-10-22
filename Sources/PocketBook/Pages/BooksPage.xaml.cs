@@ -1,10 +1,13 @@
-﻿using ViewModelWrapper;
+﻿using PocketBook.ViewModelApp;
+using ViewModelWrapper;
 
 namespace PocketBook.Pages;
 
 public partial class BooksPage : ContentPage
 {
     public ManagerVM managerVM { get; set; }
+
+    public BooksPageVM booksPageVM { get; set; }
     public List<Book> Books { get; set; }
      = new List<Book>()
      {
@@ -32,6 +35,7 @@ public partial class BooksPage : ContentPage
     public BooksPage(ManagerVM managerVM)
     {
         this.managerVM = managerVM;
+        this.booksPageVM = new BooksPageVM(managerVM);
         InitializeComponent();
         BindingContext = this;
         

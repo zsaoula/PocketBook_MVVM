@@ -12,23 +12,13 @@ namespace ToolKitMVVM_PocketBook
     //public class RelayCommand : ICommand
     {
         //private TParam param;
-        private readonly Action execute;
+        private readonly Action<TParam> execute;
 
-        private readonly bool canExecute;
+        private readonly Func<TParam, bool> canExecute;
 
         public event EventHandler CanExecuteChanged;
 
-        public RelayCommand(Action execute)
-        {
-            if(execute == null)
-            {
-                throw new ArgumentNullException();
-            }
-
-            this.execute = execute;
-        }
-
-        public RelayCommand(Action execute, bool canExecute)
+        public RelayCommand(Action<TParam> execute, Func<TParam, bool> canExecute = null)
         {
             if (execute == null)
             {
@@ -36,44 +26,29 @@ namespace ToolKitMVVM_PocketBook
             }
 
             this.execute = execute;
-            this.canExecute = canExecute;
+            this.canExecute = canExecute ?? (_ => true);
         }
 
-        public void NotifyCanExecuteChanged()
+        public void RefreshCommand()
         {
             CanExecuteChanged?.Invoke(this, EventArgs.Empty);
         }
-        //public bool CanExecute(TParam parameter)
         public bool CanExecute(object parameter)
         {
-            if (isTParam(parameter))
-            {
-                return this.canExecute;
-            }
-            throw new ArgumentNullException();
+            return this.canExecute == null || this.canExecute((TParam)parameter);
         }
 
-        //public void Execute(TParam parameter)
         public void Execute(object parameter)
         {
-            if (isTParam(parameter))
-            {
-                this.execute();
-            }
-            throw new ArgumentNullException();
+            this.execute((TParam)parameter);
         }
 
-        private bool isTParam(object parameter)
-        {
-            if (parameter is TParam && parameter != null)
-            {
-                return true;
-            }
-            return false;
-        }
-        //public void Refresh()
-        //{
-        //    this.
-        //}
+    }
+
+    public class RelayCommand : RelayCommand<object>
+    {
+        public RelayCommand(Action execute, Func<bool> canExecute = null) :
+            base(new Action<object>(obj => execute()),
+            canExecute != null ? new Func<object, bool>(obj => canExecute()) : null) {}
     }
 }
